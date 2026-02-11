@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín? 💙</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #1b4f72, #0b1c2d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #eaf6ff;
+}
+
+/* TARJETA */
+.card {
+  z-index: 10;
+  background: rgba(255,255,255,0.15);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  width: 340px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(120,190,255,0.4);
+}
+
+h1 {
+  margin-bottom: 25px;
+  font-size: 1.9rem;
+  color: #d6f0ff;
+}
+
+.buttons {
+  position: relative;
+  height: 120px;
+}
+
+button {
+  position: absolute;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yes {
+  background: #d6f0ff;
+  color: #0b3c5d;
+  left: 40px;
+  bottom: 0;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: #0b3c5d;
+  color: #d6f0ff;
+  right: 40px;
+  bottom: 0;
+}
+
+.message {
+  display: none;
+  margin-top: 25px;
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* CORAZONES */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: floatUp linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* GATITOS */
+.cat {
+  position: absolute;
+  font-size: 30px;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-10vw) rotate(0deg);
+  }
+  to {
+    transform: translateX(110vw) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CANCIÓN -->
+<audio id="music" loop>
+  <source src="lover-is-a-day.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>¿Quieres ser mi San Valentín? 💙</h1>
+
+  <div class="buttons">
+    <button id="yes">Sí 💙</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <div class="message" id="message">
+     Te amo muchote 🐱💙🐱
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+const music = document.getElementById("music");
+
+/* EL NO SE ESCAPA */
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200;
+  const y = Math.random() * 80;
+  noBtn.style.left = x + "px";
+  noBtn.style.bottom = y + "px";
+});
+
+/* CUANDO DICE SÍ */
+yesBtn.addEventListener("click", () => {
+  message.style.display = "block";
+  document.querySelector(".buttons").style.display = "none";
+  music.play();
+  startHearts();
+  startCats();
+});
+
+/* CORAZONES */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💙";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 200);
+}
+
+/* GATITOS */
+function startCats() {
+  setInterval(() => {
+    const cat = document.createElement("div");
+    cat.classList.add("cat");
+    cat.innerHTML = "🐱";
+    cat.style.top = Math.random() * 80 + "vh";
+    cat.style.animationDuration = (6 + Math.random() * 4) + "s";
+    document.body.appendChild(cat);
+    setTimeout(() => cat.remove(), 10000);
+  }, 1200);
+}
+</script>
+
+</body>
+</html>
